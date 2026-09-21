@@ -26,7 +26,12 @@ vncserver ":${VNC_DISPLAY}" \
 log "Starting noVNC on port ${NOVNC_PORT} -> localhost:${VNC_PORT}..."
 pkill -f "websockify.*${NOVNC_PORT}" >/dev/null 2>&1 || true
 
-websockify_args=(-D --web="/usr/share/novnc")
+NOVNC_WEB_ROOT="/usr/share/novnc"
+if [[ ! -e "${NOVNC_WEB_ROOT}/index.html" ]]; then
+  ln -s "vnc.html" "${NOVNC_WEB_ROOT}/index.html"
+fi
+
+websockify_args=(-D --web="${NOVNC_WEB_ROOT}")
 scheme="http"
 if [[ "${NOVNC_TLS}" == "true" && -f "${HOME}/novnc.pem" ]]; then
   websockify_args+=(--cert="${HOME}/novnc.pem")
