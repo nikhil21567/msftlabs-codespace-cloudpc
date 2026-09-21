@@ -44,11 +44,11 @@ RUN set -eux; \
 
 RUN set -eux; \
         architecture="$(dpkg --print-architecture)"; \
-        case "${architecture}" in amd64) release_arch=amd64 ;; arm64) release_arch=arm64 ;; *) exit 1 ;; esac; \
+    case "${architecture}" in amd64) release_arch=amd64; bicep_arch=x64 ;; arm64) release_arch=arm64; bicep_arch=arm64 ;; *) exit 1 ;; esac; \
         curl -fsSLo /tmp/terraform.zip "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_${release_arch}.zip"; \
         unzip -q /tmp/terraform.zip -d /usr/local/bin; \
         rm /tmp/terraform.zip; \
-        curl -fsSL "https://github.com/Azure/bicep/releases/download/v${BICEP_VERSION}/bicep-linux-${release_arch}" -o /usr/local/bin/bicep; \
+    curl -fsSL "https://github.com/Azure/bicep/releases/download/v${BICEP_VERSION}/bicep-linux-${bicep_arch}" -o /usr/local/bin/bicep; \
         chmod 0755 /usr/local/bin/bicep; \
         curl -fsSL "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v${OH_MY_POSH_VERSION}/posh-linux-${release_arch}" -o /usr/local/bin/oh-my-posh; \
         chmod 0755 /usr/local/bin/oh-my-posh; \
