@@ -32,20 +32,20 @@ install_packages() {
   ${sudo} apt-get update -y
   ${sudo} apt-get install -y --no-install-recommends \
     xfce4 xfce4-goodies xfce4-terminal \
-    tigervnc-standalone-server tigervnc-common \
+    tigervnc-standalone-server tigervnc-common tigervnc-tools \
     novnc websockify \
     dbus-x11 x11-xserver-utils xauth xfonts-base \
     openssl ca-certificates fonts-dejavu
 }
 
 configure_vnc() {
-  require_cmd vncpasswd
+  require_cmd tigervncpasswd
   log "Configuring VNC for user ${USER:-$(whoami)}..."
   mkdir -p "${HOME}/.vnc"
   install -m 0755 "${CLOUDPC_ROOT}/config/xstartup" "${HOME}/.vnc/xstartup"
 
   log "Writing VNC password file..."
-  printf '%s\n' "${VNC_PASSWORD}" | vncpasswd -f > "${HOME}/.vnc/passwd"
+  printf '%s\n' "${VNC_PASSWORD}" | tigervncpasswd -f > "${HOME}/.vnc/passwd"
   chmod 600 "${HOME}/.vnc/passwd"
 
   if [[ "${NOVNC_TLS}" == "true" && ! -f "${HOME}/novnc.pem" ]]; then
