@@ -26,7 +26,11 @@ vncserver ":${VNC_DISPLAY}" \
 log "Starting noVNC on port ${NOVNC_PORT} -> localhost:${VNC_PORT}..."
 pkill -f "websockify.*${NOVNC_PORT}" >/dev/null 2>&1 || true
 
-NOVNC_WEB_ROOT="/usr/share/novnc"
+NOVNC_WEB_ROOT="${HOME}/.local/share/cloudpc/novnc"
+if [[ ! -d "${NOVNC_WEB_ROOT}" ]]; then
+  mkdir -p "$(dirname "${NOVNC_WEB_ROOT}")"
+  cp -a /usr/share/novnc "${NOVNC_WEB_ROOT}"
+fi
 if [[ ! -e "${NOVNC_WEB_ROOT}/index.html" ]]; then
   ln -s "vnc.html" "${NOVNC_WEB_ROOT}/index.html"
 fi
