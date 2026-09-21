@@ -1,0 +1,12 @@
+#!/bin/sh
+# XFCE session startup executed by the VNC server.
+
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+
+[ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
+
+export XDG_SESSION_TYPE=x11
+export XKL_XMODMAP_DISABLE=1
+
+exec dbus-launch --exit-with-session startxfce4

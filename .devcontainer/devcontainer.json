@@ -1,0 +1,17 @@
+{
+  "name": "CloudPC Lab Desktop",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "CloudPC Desktop (noVNC)",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash scripts/start-desktop.sh",
+  "remoteUser": "vscode"
+}
