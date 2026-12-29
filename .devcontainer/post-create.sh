@@ -19,3 +19,19 @@ EOF
 fi
 
 echo "CloudPC desktop configured. It starts automatically when the container starts."
+
+# --- Windows 11 look, Wine 8.0 and LibreOffice defaults ---------------------
+# Applied by scripts/windows-theme.sh. Deliberately non-fatal: if any step
+# fails the Codespace is still created and the desktop still starts. Skipped
+# on a re-run once it has finished successfully.
+THEME_STAMP="${HOME}/.config/cloudpc-windows-theme.done"
+if [ -f "${THEME_STAMP}" ]; then
+  echo "windows-theme: already applied, skipping."
+else
+  if bash scripts/windows-theme.sh; then
+    mkdir -p "$(dirname "${THEME_STAMP}")" && touch "${THEME_STAMP}"
+    echo "windows-theme: applied."
+  else
+    echo "windows-theme: failed; re-run scripts/windows-theme.sh by hand." >&2
+  fi
+fi

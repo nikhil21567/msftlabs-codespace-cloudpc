@@ -166,4 +166,4 @@ done
 
 xfce4-panel -r 2>/dev/null || true
 xfdesktop --reload 2>/dev/null || true
-log "done: theme=$GTK_THEME icons=$ICON_THEME wine=$(HOME/.local/bin/wine8 --version 2>/dev/null || echo missing)"
+log "done: theme=$GTK_THEME icons=$ICON_THEME wine=$($HOME/.local/bin/wine8 --version 2>/dev/null || echo missing)"
